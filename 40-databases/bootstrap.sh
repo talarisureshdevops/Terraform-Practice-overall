@@ -1,19 +1,40 @@
+# #!/bin/bash
+
+# component =$1
+# environment =$2
+
+# dnf install ansible -y
+
+# cd home/ec2-user
+# git clone https://github.com/daws-88s/ansible-roboshop-roles-tf.git
+
+# cd ansible-roboshop-roles-tf
+
+# git pull 
+
+# ansible-playbbok -e component=$component -e env =$environment roboshop.yaml
+
+
 #!/bin/bash
 
-component =$1
-environment =$2
+component=$1
+environment=$2
 
-dnf install ansible -y
+echo "Component: $component"
+echo "Environment: $environment"
 
-cd home/ec2-user
-git clone https://github.com/daws-88s/ansible-roboshop-roles-tf.git
+sudo dnf install ansible git -y
 
-cd ansible-roboshop-roles-tf
+cd /home/ec2-user
 
-git pull 
+if [ ! -d "ansible-roboshop-roles-tf" ]; then
+    git https://github.com/daws-88s/ansible-roboshop-roles-tf.git
+fi
 
-ansible-playbbok -e component=$component -e env =$environment roboshop.yaml
+cd /home/ec2-user/ansible-roboshop-roles-tf
 
+# Correct spelling
+ansible-playbook roboshop.yaml -e "component=$component environment=$environment"
 
 
 
