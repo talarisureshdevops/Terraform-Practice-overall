@@ -17,4 +17,6 @@ fi
 
 cd /home/ec2-user/ansible-roboshop-roles-tf || exit 1
 
-ansible-playbook roboshop.yaml -e "component=$component environment=$environment"
+ansible-playbook roboshop.yaml -e "component=$component env=$environment"
+
+
