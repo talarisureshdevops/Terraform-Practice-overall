@@ -33,7 +33,7 @@ provisioner "file" {
 provisioner "remote-exec" {
   inline = [ 
     "chmod +x /tmp/bootstrap.sh",
-    "sudo sh /tmp/bootstrap.sh mongodb ${var.environment}"
+    "sudo bash /tmp/bootstrap.sh mongodb ${var.environment}"
    ]
 }
 
@@ -73,7 +73,7 @@ resource "terraform_data" "redis" {
  provisioner "remote-exec" {
     inline = [  
    "chmod +x /tmp/bootstrap.sh",
-   "sudo sh /tmp/bootstrap.sh redis ${var.environment}"
+   "sudo bash /tmp/bootstrap.sh redis ${var.environment}"
     ]
 
  }
@@ -117,7 +117,7 @@ connection {
  provisioner "remote-exec" {
   inline = [  
    "chmod +x /tmp/bootstrap.sh",
-   "sudo sh bootstrap redis ${var.environment}"
+   "sudo bash bootstrap redis ${var.environment}"
   ]
 }
 }
@@ -156,7 +156,7 @@ resource "terraform_data" "rabbitmq" {
   provisioner "remote-exec" {
     inline = [ 
       "chmod +x /tmp/bootstrap.sh",
-      "sudo sh /tmp/bootstrap.sh rabbitmq ${var.environment}"
+      "sudo bash /tmp/bootstrap.sh rabbitmq ${var.environment}"
     ]
   }
 }
