@@ -94,7 +94,7 @@ resource "aws_instance" "mysql" {
   )
 }
 
-resource "terraform_data" "redis" {
+resource "terraform_data" "mysql" {
   triggers_replace = [
     aws_instance.redis.id
   ]

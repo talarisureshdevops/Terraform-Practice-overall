@@ -23,3 +23,12 @@ override.tf.json
 # Sensitive files
 *.pem
 *.key
+
+
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
