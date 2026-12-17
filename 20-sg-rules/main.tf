@@ -83,6 +83,15 @@ resource "aws_security_group_rule" "mysql_shipping" {
   security_group_id = local.mysql_sg_id
 }
 
+resource "aws_security_group_rule" "mysql_bastion_ssh" {
+  type                     = "ingress"
+  from_port                = 22
+  to_port                  = 22
+  protocol                 = "tcp"
+  source_security_group_id = local.bastion_sg_id
+  security_group_id        = local.mysql_sg_id
+}
+
 # rabbitmq
 
 resource "aws_security_group_rule" "rabbitmq_bastion" {
