@@ -11,10 +11,10 @@ sudo dnf install ansible git -y
 
 cd /home/ec2-user
 
-if [ ! -d "ansible-roboshop-roles-tf" ]; then
-    git clone https://github.com/daws-88s/ansible-roboshop-roles-tf.git
+if [ ! -d "Terraform-files-tf" ]; then
+    git clone https://github.com/talarisureshdevops/Terraform-files-tf.git
 fi
 
-cd /home/ec2-user/ansible-roboshop-roles-tf || exit 1
+cd /home/ec2-user/Terraform-files-tf || exit 1
 
-ansible-playbook roboshop.yaml -e "component=$component env=$environment"
+ansible-playbook roboshop.yaml -e "component=$component env=$environment"   
